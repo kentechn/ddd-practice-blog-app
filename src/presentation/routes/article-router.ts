@@ -9,11 +9,13 @@ articleRouter.post("/:id/comments", async (c) => {
   const userId = c.req.header("user-id");
   const { content } = await c.req.json();
 
-  console.log({ articleId, userId, content });
-
+  if (!userId) {
+    return c.json({ message: "Unauthorized" }, 401);
+  }
+  
   const result = await addCommentUseCase.execute({
     articleId,
-    userId: userId as string,
+    userId,
     content,
   });
 
